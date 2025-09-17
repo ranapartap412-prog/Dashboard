@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gandhi Fellowship Alumni Dashboard 2025</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1>Gandhi Fellowship Alumni Dashboard 2025</h1>
+                    <p class="header-subtitle">Connecting, Growing, and Transforming Together</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Summary Statistics -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalAlumni">2,235</div>
+                    <div class="stat-label">Total Alumni</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalBatches">15</div>
+                    <div class="stat-label">Batches (1-16)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeProfessionals">1,263</div>
+                    <div class="stat-label">Active Professionals</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="mentoringWilling">1,763</div>
+                    <div class="stat-label">Willing to Mentor</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="placementSupporters">1,792</div>
+                    <div class="stat-label">Placement Supporters</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <section class="tabs-section">
+        <div class="container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="overview">Overview</button>
+                <button class="tab-btn" data-tab="geographic">Geographic Distribution</button>
+                <button class="tab-btn" data-tab="professional">Professional Analysis</button>
+                <button class="tab-btn" data-tab="engagement">Engagement Analysis</button>
+                <button class="tab-btn" data-tab="directory">Alumni Directory</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview">
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Big Bet Distribution</h3>
+                        <canvas id="bigBetChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Work Status Breakdown</h3>
+                        <canvas id="workStatusChart"></canvas>
+                    </div>
+                    <div class="chart-container large">
+                        <h3>Alumni Growth by Batch</h3>
+                        <canvas id="batchChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geographic Distribution Tab -->
+            <div class="tab-content" id="geographic">
+                <div class="charts-grid">
+                    <div class="chart-container large">
+                        <h3>State-wise Alumni Distribution (Top 15)</h3>
+                        <canvas id="stateChart"></canvas>
+                    </div>
+                    <div class="info-panel">
+                        <h3>Geographic Insights</h3>
+                        <div class="insight-item">
+                            <strong>Highest Concentration:</strong> Uttar Pradesh, Bihar, Maharashtra
+                        </div>
+                        <div class="insight-item">
+                            <strong>Regional Spread:</strong> Alumni present across 15+ states
+                        </div>
+                        <div class="insight-item">
+                            <strong>Urban Centers:</strong> Significant presence in New Delhi and major metros
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Analysis Tab -->
+            <div class="tab-content" id="professional">
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Current Work Status</h3>
+                        <canvas id="professionalStatusChart"></canvas>
+                    </div>
+                    <div class="info-panel">
+                        <h3>Professional Insights</h3>
+                        <div class="insight-item">
+                            <strong>56.5%</strong> are active Intrapreneurs
+                        </div>
+                        <div class="insight-item">
+                            <strong>13.5%</strong> are currently not working
+                        </div>
+                        <div class="insight-item">
+                            <strong>4.7%</strong> are Entrepreneurs
+                        </div>
+                        <div class="insight-item">
+                            <strong>2.6%</strong> are pursuing Higher Studies
+                        </div>
+                        <div class="insight-item">
+                            <strong>1.8%</strong> work as Freelancers/Consultants
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Engagement Analysis Tab -->
+            <div class="tab-content" id="engagement">
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Mentoring Willingness</h3>
+                        <canvas id="mentoringChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Placement Support</h3>
+                        <canvas id="placementChart"></canvas>
+                    </div>
+                    <div class="info-panel wide">
+                        <h3>Engagement Insights</h3>
+                        <div class="insights-row">
+                            <div class="insight-item">
+                                <strong>78.9%</strong> willing to mentor current batches
+                            </div>
+                            <div class="insight-item">
+                                <strong>80.2%</strong> can support placements
+                            </div>
+                            <div class="insight-item">
+                                <strong>311</strong> alumni committed to 10 hours/6 months mentoring
+                            </div>
+                            <div class="insight-item">
+                                <strong>178</strong> alumni committed to 20 hours/12 months mentoring
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alumni Directory Tab -->
+            <div class="tab-content" id="directory">
+                <div class="directory-controls">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search alumni by name, batch, or location...">
+                    </div>
+                    <div class="filters">
+                        <select id="batchFilter">
+                            <option value="">All Batches</option>
+                        </select>
+                        <select id="bigBetFilter">
+                            <option value="">All Big Bets</option>
+                        </select>
+                        <select id="stateFilter">
+                            <option value="">All States</option>
+                        </select>
+                        <select id="statusFilter">
+                            <option value="">All Work Status</option>
+                        </select>
+                    </div>
+                    <button id="exportBtn" class="export-btn">Export Results</button>
+                </div>
+                <div class="directory-table-container">
+                    <table id="alumniTable" class="alumni-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Batch</th>
+                                <th>Big Bet</th>
+                                <th>Work Status</th>
+                                <th>State</th>
+                                <th>Organization</th>
+                                <th>LinkedIn</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alumniTableBody">
+                            <!-- Table content will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-info">
+                    <span id="tableResults">Showing 0 of 0 alumni</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <div class="container">
+            <p>&copy; 2025 Gandhi Fellowship Alumni Dashboard. Built with passion for our community.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
